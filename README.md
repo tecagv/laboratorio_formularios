@@ -221,11 +221,6 @@ Algumas formulações do material foram atualizadas tecnicamente: POST envia no 
 
 Referência fornecida pelo usuário: **AULA 06 - PROGRAMAÇÃO WEB II.pdf**, 12 páginas. Referências técnicas de apoio: [Formulários na MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form), [FormData](https://developer.mozilla.org/en-US/docs/Web/API/FormData/FormData), [Node.js: objetos globais](https://nodejs.org/api/globals.html).
 
-## Propostas de continuação para o aluno
-
-1. Inclua um campo de data e defina a mesma regra no navegador e no servidor.
-2. Crie um segundo grupo de campos com `fieldset` e `legend`.
-3. Adicione uma opção de curso ao HTML e à lista permitida do servidor; escreva um teste.
 4. Explique por que a API rejeita um POST inválido mesmo com `novalidate` ativo.
 5. Identifique onde `getAll` preserva as escolhas e onde a senha deixa de ser armazenada.
 
