@@ -1,0 +1,3 @@
+Olá! Meu nome é Ana de Exemplo.
+Quero aprender a construir formulários acessíveis com HTML5.
+Este arquivo é fictício e pode ser usado no exercício de upload da Aula 06.

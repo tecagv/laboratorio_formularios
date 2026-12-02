@@ -1,0 +1,20 @@
+{
+  ".gitignore": "01b142dcd952d547abf07843b59771e4bf3e2dc64f8d50d6f33fafc722110470",
+  "exemplos/apresentacao.txt": "ccd356bbd9eb03bafd86e49cb1bf9a300cb745b2c5b2331fa86c742be450a0fc",
+  "Iniciar.cmd": "5a4cb88b71a20ec2dddcee4b3601caff833b42026d6a5bceb11c78c31f83667e",
+  "package.json": "7383dc17073ae88c3854d28c1843ada052f84e2928dd53bc9b2a07a29826670a",
+  "public/app.js": "fa03b59d06f30e4826bd97ef681afe074c0808299dc573002763cc564785ba66",
+  "public/index.html": "b3718966f3054ebec219b1404ebbb3422e835ab30fc4187b58d6f18eecb5eb44",
+  "public/styles.css": "464e6ba41b72f44256561ea86eb80d2ee73414c1bf7acc4d4a26affe2b006281",
+  "README.md": "9536a0aa326f8e4b9cba723d9036f864513a0485f353094ab8ab8ba7d3325d24",
+  "server.mjs": "9181f207eb0ac8899b6196a05f6154d43a497eff56cbaee9bac763ea162adca5",
+  "tests/browser.cjs": "30d160444f125cc8b62790a69f5e14bb4d7f0863dc34752cf9d4bfac1dfba9a7",
+  "tests/server.test.mjs": "25eeb0f5e61a08680aa6e8deab93eba43301b0813987bf11c8d46b15f3c315cf",
+  "verificacao/celular.png": "e3966998398f3d2cfdc1b6adf1d5883963ea8020e0e6d7759acd195842fe6cb6",
+  "verificacao/desktop.png": "3f9b3d0dac74372f5b840ca7f324b60cd8caafc4b8c694600dea7e0a6dad1c0b",
+  "verificacao/inscricao-confirmada.png": "783e8f2eaa08ddde47dc31b9bece3edb738a5cd0c2764105336d863b7662a8e8",
+  "verificacao/interface.json": "d7461c877c14cab7de9a79e64be244a31f1e136ed7791fbae9b8cb2c45bc19bd",
+  "verificacao/RELATORIO.md": "0b6fe0cac91e2c72413df7fcbebdc609f4f47ae00ec3e2b65495c04dec5e1ce0",
+  "verificacao/validacao-servidor.png": "40dbb4172f37e7648bceb66d7d157ff74f86d2fcb6302fb46f50b9e48c1036d3",
+  "verificacao/visao-inicial.png": "70cddd9f3ec9d2f42f75526846ee04d5614322f5c83be1304d1ad3b349f4e1b8"
+}

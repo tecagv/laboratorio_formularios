@@ -1,0 +1,806 @@
+/* Paleta e espaçamento compartilhados mantêm a interface consistente e fácil de adaptar. */
+:root {
+  --ink: #173e32;
+  --muted: #596b63;
+  --paper: #f7f8f2;
+  --white: #fff;
+  --line: #d9e1d7;
+  --lime: #e2f3b5;
+  --purple: #eee8fa;
+  --red: #a52c35;
+  --shadow: 0 12px 36px #173e3207;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 30px;
+}
+body {
+  margin: 0;
+  line-height: 1.55;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+a {
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+button {
+  cursor: pointer;
+}
+[hidden] {
+  display: none !important;
+}
+/* Foco visível ajuda quem navega por Tab. O link de salto só aparece ao receber foco. */
+:focus-visible {
+  outline: 3px solid #6c4eb2;
+  outline-offset: 3px;
+}
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 10;
+  padding: 12px 20px;
+  background: var(--lime);
+}
+.skip-link:focus {
+  top: 10px;
+}
+.site-header {
+  max-width: 1380px;
+  margin: auto;
+  padding: 26px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--lime);
+  background: var(--ink);
+  border-radius: 12px;
+  font-family: monospace;
+  font-size: 17px;
+}
+.lesson-pill {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  padding: 5px 10px;
+  background: var(--purple);
+  border-radius: 20px;
+  font-weight: 700;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+  font-size: 14px;
+}
+nav a {
+  text-decoration: none;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+main {
+  max-width: 1300px;
+  margin: auto;
+  padding: 0 20px 80px;
+}
+/* O cabeçalho coloca a tarefa à esquerda e o percurso de aprendizagem à direita. */
+.hero {
+  padding: 58px 20px 48px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+.eyebrow {
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  margin: 0 0 14px;
+}
+h1 {
+  font-size: clamp(38px, 4vw, 60px);
+  line-height: 1.07;
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  margin: 0 0 24px;
+}
+.intro {
+  max-width: 530px;
+  color: var(--muted);
+  font-size: 17px;
+}
+.hero-note {
+  font-size: 12px;
+  margin: 22px 0 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+}
+.dot {
+  width: 7px;
+  height: 7px;
+  background: #447a4f;
+  border-radius: 50%;
+}
+.journey {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-radius: 20px;
+  background: var(--lime);
+  overflow: hidden;
+  border: 1px solid #d7e9a5;
+}
+.journey li {
+  padding: 26px 16px;
+  display: grid;
+  align-content: start;
+  border-right: 1px solid #173e3218;
+}
+.journey li:last-child {
+  border: 0;
+}
+.journey span {
+  font-family: monospace;
+  font-size: 12px;
+  margin-bottom: 34px;
+  opacity: 0.7;
+}
+.journey strong {
+  font-size: 17px;
+}
+.journey small {
+  font-size: 11px;
+  color: #43603e;
+  margin-top: 5px;
+}
+/* A ordem do HTML é preservada; a grade muda apenas a quantidade de colunas. */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 30px;
+  min-width: 0;
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+.section-heading .eyebrow {
+  margin-bottom: 8px;
+}
+h2 {
+  margin: 0;
+  line-height: 1.2;
+  font-size: 27px;
+  letter-spacing: -0.035em;
+  font-weight: 650;
+}
+h3 {
+  margin: 0 0 14px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+.button {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 11px 16px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.button.primary {
+  background: var(--ink);
+  color: white;
+}
+.button.primary:hover {
+  background: #285d49;
+}
+.button.secondary {
+  background: white;
+  color: var(--ink);
+  border-color: #cbd7cb;
+}
+.button.secondary:hover {
+  background: var(--paper);
+}
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+/* fieldset/legend agrupam semanticamente; não usamos tabelas para organizar campos. */
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 28px 0 0;
+  min-width: 0;
+}
+legend {
+  font-size: 16px;
+  font-weight: 700;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding: 22px 0 16px;
+}
+legend span {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--purple);
+  font-size: 11px;
+  margin-right: 8px;
+}
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.field {
+  min-width: 0;
+  margin-bottom: 16px;
+}
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 7px;
+}
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #bacabb;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 9px;
+  padding: 10px 12px;
+  min-height: 44px;
+  font-size: 14px;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #75847c;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #538265;
+}
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--red);
+  background: #fffafa;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--ink);
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin: 0;
+}
+input[type="file"] {
+  padding: 7px;
+  font-size: 12px;
+}
+input[type="file"]::file-selector-button {
+  border: 0;
+  border-radius: 5px;
+  background: var(--purple);
+  padding: 7px 10px;
+  color: var(--ink);
+  margin-right: 8px;
+  cursor: pointer;
+}
+textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+select[multiple] {
+  padding: 5px;
+  min-height: 110px;
+}
+select[multiple] option {
+  padding: 5px 8px;
+  border-radius: 4px;
+}
+small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.optional {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  margin-left: 4px;
+}
+.field-error {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: var(--red);
+  min-height: 0;
+}
+.field-error:empty,
+.file-info:empty {
+  display: none;
+}
+.choice-group {
+  margin: 8px 0 20px;
+}
+.choice-group legend {
+  border: 0;
+  padding: 0 0 8px;
+  font-size: 13px;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.choice {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #fafbf8;
+  font-weight: 500;
+}
+.consent,
+.switch-label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13px;
+  margin: 18px 0 0;
+}
+.consent input,
+.switch-label input {
+  margin-top: 2px;
+}
+.password-wrap {
+  display: flex;
+  border: 1px solid #bacabb;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.password-wrap input {
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.password-wrap button {
+  border: 0;
+  background: #f0f4ed;
+  color: var(--ink);
+  padding: 0 10px;
+  min-width: 68px;
+  font-size: 11px;
+}
+.password-wrap:focus-within {
+  outline: 2px solid #6c4eb2;
+  outline-offset: 2px;
+}
+.file-info {
+  font-size: 12px;
+  color: var(--ink);
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+.form-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  margin-top: 24px;
+}
+/* O painel de requisição é somente leitura e nunca apresenta a senha digitada. */
+.learning-column {
+  display: grid;
+  gap: 20px;
+}
+.flow-card {
+  background: #fbfcf7;
+}
+.badge,
+.count {
+  background: var(--lime);
+  border-radius: 20px;
+  padding: 4px 9px;
+  font-size: 11px;
+  white-space: nowrap;
+  font-weight: 650;
+}
+.badge.error-state {
+  background: #fbe4e5;
+  color: var(--red);
+}
+.wire {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 13px 0;
+  margin: 20px 0;
+  border-block: 1px solid var(--line);
+  min-width: 0;
+}
+.wire span {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 5px 7px;
+  background: var(--purple);
+  border-radius: 5px;
+}
+.wire code {
+  font-size: 12px;
+}
+.mini-label {
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  font-weight: 700;
+  margin: 22px 0 10px;
+}
+code,
+pre {
+  font-family: Consolas, "Courier New", monospace;
+}
+p code,
+details code {
+  padding: 2px 4px;
+  background: #f0f3e9;
+  border-radius: 4px;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+pre {
+  background: #183f33;
+  color: #eef5e4;
+  border-radius: 10px;
+  padding: 16px;
+  font-size: 11px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 360px;
+  overflow: auto;
+}
+.notice {
+  border: 1px solid;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin: 16px 0 0;
+  overflow-wrap: anywhere;
+}
+.notice.error {
+  background: #fff2f2;
+  border-color: #e2a5aa;
+  color: #8a2530;
+}
+.notice.error ul {
+  padding-left: 18px;
+  margin: 8px 0 0;
+}
+.notice.success {
+  background: #edf8da;
+  border-color: #bddb99;
+}
+.experiment-card {
+  background: var(--purple);
+  border-color: #d9d0e9;
+}
+.experiment-card h3 {
+  font-size: 19px;
+}
+.mode-label {
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 0;
+}
+.code-note {
+  padding: 24px 30px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.code-note h3 {
+  color: var(--ink);
+}
+.code-symbol {
+  font-family: monospace;
+  font-size: 30px;
+  color: #7c689e;
+}
+.code-note > code {
+  display: block;
+  font-size: 11px;
+  margin: 15px 0;
+  color: var(--ink);
+}
+.code-note a {
+  font-weight: 650;
+  font-size: 12px;
+}
+/* A lista usa cartões e texto seguro; nomes longos podem quebrar linha sem alargar a página. */
+.records-card {
+  margin-top: 32px;
+}
+.count {
+  vertical-align: middle;
+}
+.search-form {
+  margin: 24px 0 8px;
+  max-width: 700px;
+}
+.search-form > div {
+  display: flex;
+  gap: 10px;
+}
+.url-caption {
+  font-size: 11px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.record-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+}
+.record {
+  border: 1px solid var(--line);
+  padding: 18px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: center;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.record strong {
+  font-size: 16px;
+}
+.record p {
+  margin: 4px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.record a {
+  font-size: 12px;
+}
+.record-meta {
+  text-align: right;
+  flex: 0 0 auto;
+  font-size: 11px;
+}
+.empty-state {
+  padding: 28px;
+  border: 1px dashed #bdcbbb;
+  border-radius: 12px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.explore-section {
+  margin-top: 52px;
+}
+.explore-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 22px;
+}
+iframe {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  width: 100%;
+  height: 220px;
+  margin-top: 22px;
+  background: white;
+}
+details {
+  border-bottom: 1px solid var(--line);
+  padding: 15px 0;
+}
+summary {
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+details p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.response-page {
+  padding: 20px;
+  background: #f7faee;
+}
+.response-page main {
+  padding: 0;
+}
+.response-page h1 {
+  font-size: 28px;
+  margin-bottom: 14px;
+}
+.response-page p {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 40px;
+  font-size: 11px;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  color: var(--muted);
+}
+footer strong {
+  color: var(--ink);
+}
+/* Em telas menores, os grupos mantêm a mesma sequência do HTML, agora em uma coluna. */
+@media (max-width: 1000px) {
+  .hero {
+    gap: 25px;
+  }
+  .workspace {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+  .card {
+    padding: 24px;
+  }
+  .section-heading {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 760px) {
+  .site-header {
+    padding: 18px 20px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  nav {
+    gap: 20px;
+    font-size: 12px;
+  }
+  .hero {
+    padding: 36px 0;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .hero h1 br {
+    display: none;
+  }
+  .journey span {
+    margin-bottom: 18px;
+  }
+  .journey li {
+    padding: 18px 14px;
+  }
+  .workspace,
+  .explore-grid {
+    grid-template-columns: 1fr;
+  }
+  .learning-column {
+    grid-template-columns: 1fr;
+  }
+  .code-note {
+    padding: 10px 20px;
+  }
+  footer {
+    padding: 24px 20px;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+@media (max-width: 480px) {
+  main {
+    padding-inline: 12px;
+  }
+  .card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+  .field-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  h1 {
+    font-size: 39px;
+  }
+  h2 {
+    font-size: 24px;
+  }
+  .form-actions {
+    flex-direction: column;
+  }
+  .record {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .record-meta {
+    text-align: left;
+  }
+  .brand {
+    font-size: 14px;
+  }
+  .journey small {
+    font-size: 10px;
+  }
+  .journey strong {
+    font-size: 15px;
+  }
+}
+/* Respeitamos a preferência do sistema por menos movimento. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

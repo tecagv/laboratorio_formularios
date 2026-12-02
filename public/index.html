@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <!-- Codificação, escala e título tornam o documento legível no computador e no celular. -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Laboratório didático da Aula 06: criação e validação de formulários HTML5."
+    />
+    <title>Laboratório de formulários · Aula 06</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/styles.css" />
+    <!-- defer espera o HTML ser interpretado antes de procurar os campos com JavaScript. -->
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <!-- O link de salto evita percorrer todo o cabeçalho ao usar o teclado. -->
+    <a class="skip-link" href="#inscricao">Ir para o formulário</a>
+    <header class="site-header">
+      <a class="brand" href="#inicio"
+        ><span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>
+        Laboratório web <span class="lesson-pill">Aula 06</span></a
+      >
+      <nav aria-label="Navegação principal">
+        <a href="#inscricao">Cadastro</a><a href="#consulta">Inscrições</a
+        ><a href="#explorar">Explore a aula</a>
+      </nav>
+    </header>
+
+    <!-- A apresentação dá uma tarefa concreta ao aluno antes de mostrar os controles. -->
+    <main id="inicio">
+      <section class="hero" aria-labelledby="titulo">
+        <div>
+          <p class="eyebrow">PROGRAMAÇÃO WEB II / HTML5 NA PRÁTICA</p>
+          <h1 id="titulo">
+            Um formulário.<br />
+            O fluxo completo.
+          </h1>
+          <p class="intro">
+            Cadastre um participante, acompanhe a requisição e veja o servidor
+            validar os dados de verdade.
+          </p>
+          <p class="hero-note">
+            <span class="dot"></span> Aplicação local · sem serviços externos
+          </p>
+        </div>
+        <ol class="journey" aria-label="Etapas de uma inscrição">
+          <li>
+            <span>01</span><strong>Preencher</strong><small>Campos HTML5</small>
+          </li>
+          <li>
+            <span>02</span><strong>Verificar</strong
+            ><small>Navegador + servidor</small>
+          </li>
+          <li>
+            <span>03</span><strong>Responder</strong
+            ><small>Resultado HTTP</small>
+          </li>
+        </ol>
+      </section>
+
+      <div class="workspace">
+        <section
+          id="inscricao"
+          class="card form-card"
+          aria-labelledby="form-title"
+        >
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">01 / CONSTRUA UMA INSCRIÇÃO</p>
+              <h2 id="form-title">Quem vai aprender?</h2>
+            </div>
+            <button
+              id="preencher-exemplo"
+              type="button"
+              class="button secondary"
+            >
+              Preencher exemplo
+            </button>
+          </div>
+          <p class="muted">
+            Use dados fictícios. Os campos com
+            <span aria-hidden="true">*</span> são obrigatórios.
+          </p>
+
+          <!-- O resumo de erros recebe foco após uma rejeição do servidor e aponta os campos. -->
+          <div
+            id="erros-resumo"
+            class="notice error"
+            role="alert"
+            tabindex="-1"
+            hidden
+          ></div>
+          <form
+            id="cadastro"
+            name="cadastro"
+            action="/api/inscricoes"
+            method="post"
+            enctype="multipart/form-data"
+            autocomplete="on"
+            target="_self"
+          >
+            <!-- hidden acompanha o envio, mas o servidor também confere esse valor alterável. -->
+            <input type="hidden" name="origem" value="aula06" />
+
+            <!-- fieldset e legend explicam quais informações pertencem ao mesmo grupo. -->
+            <fieldset>
+              <legend><span>01</span> Dados do participante</legend>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="nome">Nome completo *</label
+                  ><input
+                    id="nome"
+                    name="nome"
+                    type="text"
+                    minlength="3"
+                    maxlength="80"
+                    size="30"
+                    required
+                    autocomplete="name"
+                    aria-describedby="erro-nome"
+                  />
+                  <p class="field-error" id="erro-nome"></p>
+                </div>
+                <div class="field">
+                  <label for="email">E-mail *</label
+                  ><input
+                    id="email"
+                    name="email"
+                    type="email"
+                    maxlength="120"
+                    required
+                    autocomplete="email"
+                    placeholder="ana@exemplo.com"
+                    aria-describedby="erro-email"
+                  />
+                  <p class="field-error" id="erro-email"></p>
+                </div>
+                <div class="field">
+                  <label for="idade">Idade *</label
+                  ><input
+                    id="idade"
+                    name="idade"
+                    type="number"
+                    min="16"
+                    max="100"
+                    step="1"
+                    required
+                    aria-describedby="ajuda-idade erro-idade"
+                  /><small id="ajuda-idade">De 16 a 100 anos.</small>
+                  <p class="field-error" id="erro-idade"></p>
+                </div>
+                <div class="field">
+                  <label for="senha">Senha de exercício *</label>
+                  <div class="password-wrap">
+                    <input
+                      id="senha"
+                      name="senha"
+                      type="password"
+                      minlength="8"
+                      maxlength="64"
+                      required
+                      autocomplete="new-password"
+                      aria-describedby="ajuda-senha erro-senha"
+                    /><button
+                      id="mostrar-senha"
+                      type="button"
+                      aria-pressed="false"
+                      aria-controls="senha"
+                    >
+                      Mostrar
+                    </button>
+                  </div>
+                  <small id="ajuda-senha"
+                    >Use 8 a 64 caracteres fictícios. Não é salva e não cria uma
+                    conta.</small
+                  >
+                  <p class="field-error" id="erro-senha"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- select é escolha única; radios com o mesmo name formam um grupo exclusivo. -->
+            <fieldset>
+              <legend><span>02</span> Seu percurso</legend>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="curso">Curso *</label
+                  ><select
+                    id="curso"
+                    name="curso"
+                    required
+                    aria-describedby="erro-curso"
+                  >
+                    <option value="" selected>Selecione um curso</option>
+                    <option value="html5">Formulários com HTML5</option>
+                    <option value="javascript">JavaScript no navegador</option>
+                    <option value="acessibilidade">Acessibilidade web</option>
+                  </select>
+                  <p class="field-error" id="erro-curso"></p>
+                </div>
+                <div class="field">
+                  <label for="turno">Turno *</label
+                  ><select
+                    id="turno"
+                    name="turno"
+                    required
+                    aria-describedby="erro-turno"
+                  >
+                    <option value="manha">Manhã</option>
+                    <option value="tarde">Tarde</option>
+                    <option value="noite" selected>Noite</option>
+                  </select>
+                  <p class="field-error" id="erro-turno"></p>
+                </div>
+              </div>
+              <fieldset class="choice-group">
+                <legend>Nível atual *</legend>
+                <div class="choices">
+                  <label class="choice"
+                    ><input
+                      id="nivel-iniciante"
+                      type="radio"
+                      name="nivel"
+                      value="iniciante"
+                      checked
+                      required
+                      aria-describedby="erro-nivel"
+                    />
+                    Iniciante</label
+                  ><label class="choice"
+                    ><input type="radio" name="nivel" value="intermediario" />
+                    Intermediário</label
+                  >
+                </div>
+                <p class="field-error" id="erro-nivel"></p>
+              </fieldset>
+
+              <!-- Checkboxes compartilham a chave interesses; getAll recupera todas as escolhas. -->
+              <fieldset class="choice-group">
+                <legend>Interesses — escolha ao menos um *</legend>
+                <div class="choices">
+                  <label class="choice"
+                    ><input
+                      id="interesse-html"
+                      type="checkbox"
+                      name="interesses"
+                      value="html"
+                      aria-describedby="erro-interesses"
+                    />
+                    HTML</label
+                  ><label class="choice"
+                    ><input type="checkbox" name="interesses" value="css" />
+                    CSS</label
+                  ><label class="choice"
+                    ><input
+                      type="checkbox"
+                      name="interesses"
+                      value="javascript"
+                    />
+                    JavaScript</label
+                  >
+                </div>
+                <p class="field-error" id="erro-interesses"></p>
+              </fieldset>
+              <div class="field">
+                <label for="trilhas">Trilhas de estudo — uma ou mais *</label
+                ><select
+                  id="trilhas"
+                  name="trilhas"
+                  multiple
+                  size="3"
+                  required
+                  aria-describedby="ajuda-trilhas erro-trilhas"
+                >
+                  <option value="frontend">Front-end</option>
+                  <option value="backend">Back-end</option>
+                  <option value="acessibilidade">Acessibilidade</option></select
+                ><small id="ajuda-trilhas"
+                  >No computador, use Ctrl (Windows) ou Command (Mac) para
+                  selecionar várias.</small
+                >
+                <p class="field-error" id="erro-trilhas"></p>
+              </div>
+            </fieldset>
+
+            <!-- textarea aceita várias linhas; file usa multipart/form-data para o anexo. -->
+            <fieldset>
+              <legend><span>03</span> Apresente sua ideia</legend>
+              <div class="field">
+                <label for="mensagem"
+                  >O que você quer construir?
+                  <span class="optional">opcional</span></label
+                ><textarea
+                  id="mensagem"
+                  name="mensagem"
+                  rows="4"
+                  cols="40"
+                  maxlength="500"
+                  aria-describedby="contador erro-mensagem"
+                  placeholder="Conte um objetivo de aprendizagem..."
+                ></textarea
+                ><small id="contador">0 de 500 caracteres</small>
+                <p class="field-error" id="erro-mensagem"></p>
+              </div>
+              <div class="field">
+                <label for="anexo"
+                  >Apresentação em texto
+                  <span class="optional">opcional</span></label
+                ><input
+                  id="anexo"
+                  name="anexo"
+                  type="file"
+                  accept=".txt,text/plain"
+                  aria-describedby="ajuda-anexo erro-anexo"
+                /><small id="ajuda-anexo"
+                  >Arquivo .txt em UTF-8, até 64 KB. Você poderá baixá-lo
+                  depois.</small
+                >
+                <p id="arquivo-info" class="file-info"></p>
+                <p class="field-error" id="erro-anexo"></p>
+              </div>
+              <label class="consent"
+                ><input
+                  id="termos"
+                  name="termos"
+                  type="checkbox"
+                  value="sim"
+                  required
+                  aria-describedby="erro-termos"
+                />
+                Confirmo que estou usando dados fictícios para esta atividade.
+                *</label
+              >
+              <p class="field-error" id="erro-termos"></p>
+            </fieldset>
+            <div class="form-actions">
+              <button id="enviar" class="button primary" type="submit">
+                Registrar inscrição <span aria-hidden="true">↗</span></button
+              ><button class="button secondary" type="reset">
+                Restaurar formulário
+              </button>
+            </div>
+          </form>
+          <noscript
+            ><p class="notice">
+              Sem JavaScript, o formulário continua enviando para o servidor,
+              que exibirá uma resposta JSON. Os painéis didáticos precisam de
+              JavaScript.
+            </p></noscript
+          >
+        </section>
+
+        <!-- O painel explica apenas a requisição deste exercício; a senha é sempre omitida. -->
+        <aside class="learning-column" aria-label="Acompanhe o exercício">
+          <section class="card flow-card">
+            <div class="section-heading">
+              <p class="eyebrow">AO VIVO / CLIENTE → SERVIDOR</p>
+              <span id="estado" class="badge">Pronto</span>
+            </div>
+            <h2>Acompanhe o fluxo.</h2>
+            <p class="muted">
+              Ao enviar, compare o que saiu do navegador com a resposta
+              recebida.
+            </p>
+            <div class="wire">
+              <span>POST</span><code>/api/inscricoes</code>
+            </div>
+            <p class="mini-label">DADOS DA REQUISIÇÃO · SENHA OMITIDA</p>
+            <pre id="requisicao">Preencha os campos e envie a inscrição.</pre>
+            <p class="mini-label">RESPOSTA DO SERVIDOR</p>
+            <pre id="resposta" aria-live="polite">
+Aguardando a primeira requisição.</pre
+            >
+            <div
+              id="resultado"
+              class="notice success"
+              role="status"
+              tabindex="-1"
+              hidden
+            ></div>
+          </section>
+          <section class="card experiment-card">
+            <p class="eyebrow">EXPERIMENTO / NOVALIDATE</p>
+            <h3>Quem impede um dado inválido?</h3>
+            <label class="switch-label"
+              ><input id="pular-validacao" type="checkbox" /> Pular a validação
+              do navegador</label
+            >
+            <p class="muted">
+              Ativa <code>novalidate</code> no formulário. Tente enviar sem
+              nome: o servidor também precisa rejeitar.
+            </p>
+            <p id="modo-validacao" class="mode-label">
+              Validação do navegador ativa.
+            </p>
+          </section>
+          <section class="code-note">
+            <span class="code-symbol" aria-hidden="true">{ }</span>
+            <h3>Um nome, vários valores.</h3>
+            <p>
+              As caixas de interesses e a seleção múltipla enviam valores
+              repetidos para a mesma chave.
+            </p>
+            <code>dados.getAll("interesses")</code
+            ><a href="#explorar"
+              >Explore os atributos <span aria-hidden="true">→</span></a
+            >
+          </section>
+        </aside>
+      </div>
+
+      <!-- A busca é GET: o filtro pode ser inspecionado na URL e não altera inscrições. -->
+      <section
+        id="consulta"
+        class="card records-card"
+        aria-labelledby="consulta-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 / CONSULTE COM GET</p>
+            <h2 id="consulta-title">
+              Inscrições registradas <span id="total" class="count">0</span>
+            </h2>
+          </div>
+          <button type="button" class="button secondary" id="atualizar">
+            Atualizar
+          </button>
+        </div>
+        <form
+          id="busca"
+          action="/api/inscricoes"
+          method="get"
+          class="search-form"
+        >
+          <label for="q">Buscar por nome, e-mail ou identificador</label>
+          <div>
+            <input
+              id="q"
+              name="q"
+              type="search"
+              maxlength="100"
+              placeholder="Digite um nome..."
+              autocomplete="off"
+            /><button class="button primary" type="submit">Buscar</button>
+          </div>
+        </form>
+        <p id="url-busca" class="url-caption">
+          <code>GET /api/inscricoes</code>
+        </p>
+        <div id="lista" class="record-list" aria-live="polite">
+          <p class="empty-state">Carregando inscrições...</p>
+        </div>
+      </section>
+
+      <!-- O laboratório de target envia um GET real para uma página do mesmo servidor. -->
+      <section
+        id="explorar"
+        class="explore-section"
+        aria-labelledby="explorar-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 / CONECTE COM A AULA</p>
+            <h2 id="explorar-title">Experimente um atributo por vez.</h2>
+          </div>
+          <span class="lesson-pill">HTML sem mistério</span>
+        </div>
+        <div class="explore-grid">
+          <section class="card">
+            <h3>Onde aparece a resposta?</h3>
+            <p class="muted">
+              Este formulário faz uma consulta e permite mudar seu
+              <code>target</code>.
+            </p>
+            <form
+              id="exemplo-target"
+              action="/demonstrar"
+              method="get"
+              target="resultado"
+            >
+              <div class="field">
+                <label for="pesquisa-demo">Texto de pesquisa</label
+                ><input
+                  id="pesquisa-demo"
+                  name="q"
+                  type="text"
+                  value="Formulários HTML5"
+                  maxlength="100"
+                />
+              </div>
+              <div class="field">
+                <label for="destino">Exibir em</label
+                ><select id="destino">
+                  <option value="resultado">Quadro abaixo: resultado</option>
+                  <option value="_self">Mesmo contexto: _self</option>
+                  <option value="_blank">Nova aba ou janela: _blank</option>
+                  <option value="_parent">Contexto pai: _parent</option>
+                  <option value="_top">Contexto superior: _top</option>
+                </select>
+              </div>
+              <button type="submit" class="button secondary">
+                Enviar consulta GET ↗
+              </button>
+            </form>
+            <iframe
+              name="resultado"
+              id="quadro-resultado"
+              title="Resposta da demonstração de target"
+              src="/demonstrar"
+            ></iframe>
+          </section>
+          <section class="card concepts">
+            <h3>O que observar no código</h3>
+            <details open>
+              <summary>form, action, method e enctype</summary>
+              <p>
+                <code>form</code> reúne os controles; <code>action</code> indica
+                o destino; <code>method</code> escolhe GET ou POST. Para enviar
+                um arquivo, este cadastro usa <code>multipart/form-data</code>.
+                POST não criptografa o tráfego: isso é papel do HTTPS.
+              </p>
+            </details>
+            <details>
+              <summary>id, name, value, size e label</summary>
+              <p>
+                <code>id</code> identifica o controle e conecta seu rótulo.
+                <code>name</code> vira a chave enviada;
+                <code>value</code> define um valor. <code>size</code> ajusta a
+                largura em tipos compatíveis; <code>maxlength</code> limita o
+                comprimento.
+              </p>
+            </details>
+            <details>
+              <summary>autocomplete e novalidate</summary>
+              <p>
+                Valores como <code>name</code>, <code>email</code> e
+                <code>new-password</code> orientam o preenchimento. O navegador
+                pode ignorar <code>off</code>. A presença de
+                <code>novalidate</code> pula a validação automática no envio,
+                mas não impede a verificação no servidor.
+              </p>
+            </details>
+            <details>
+              <summary>Radio, checkbox, textarea e select</summary>
+              <p>
+                Radios com o mesmo <code>name</code> permitem uma escolha.
+                Checkboxes são independentes; <code>multiple</code> habilita
+                várias opções no select. <code>rows</code> e
+                <code>cols</code> dimensionam a textarea; não limitam seu texto.
+              </p>
+            </details>
+            <details>
+              <summary>Submit, reset e button</summary>
+              <p>
+                <code>submit</code> tenta enviar; <code>reset</code> restaura os
+                valores iniciais, incluindo Noite e Iniciante;
+                <code>button</code> executa a ação programada, como preencher os
+                exemplos. Máscara de digitação e validação de formato são coisas
+                distintas.
+              </p>
+            </details>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <strong>Aprender fazendo.</strong
+      ><span
+        >Baseado na Aula 06 · Criação e validação de formulários com HTML5</span
+      ><span>HTML5 + CSS + JavaScript + Node.js</span>
+    </footer>
+  </body>
+</html>

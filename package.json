@@ -1,0 +1,14 @@
+{
+  "name": "laboratorio-formularios-aula06",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Exemplo didático da Aula 06: formulários HTML5 com cliente e servidor.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs --open",
+    "test": "node --test tests/server.test.mjs"
+  }
+}

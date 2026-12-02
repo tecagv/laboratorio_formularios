@@ -1,0 +1,62 @@
+{
+  "navegador": "158.0.8127.107",
+  "testes": [
+    {
+      "teste": "carregamento, identificação única e rótulos acessíveis",
+      "resultado": "aprovado"
+    },
+    {
+      "teste": "validação nativa e regra de ao menos um interesse",
+      "resultado": "aprovado"
+    },
+    {
+      "teste": "novalidate com rejeição real no servidor e resumo de erros",
+      "resultado": "aprovado"
+    },
+    {
+      "teste": "reset dos padrões, navegação por Tab e botão mostrar senha",
+      "resultado": "aprovado"
+    },
+    {
+      "teste": "rejeição de arquivo incompatível pela interface",
+      "resultado": "aprovado"
+    },
+    {
+      "teste": "inscrição completa, grupos múltiplos, protocolo, senha omitida e download",
+      "resultado": "aprovado"
+    },
+    {
+      "teste": "duplicidade HTTP 409 preserva os dados para correção",
+      "resultado": "aprovado"
+    },
+    {
+      "teste": "busca GET, nenhum resultado e leitura após recarga",
+      "resultado": "aprovado"
+    },
+    {
+      "teste": "dados renderizados como texto, sem injeção HTML",
+      "resultado": "aprovado"
+    },
+    {
+      "teste": "target em iframe, nova aba, mesmo contexto, pai e superior",
+      "resultado": "aprovado"
+    },
+    {
+      "teste": "layout sem rolagem horizontal em 375, 768 e 1280 pixels",
+      "resultado": "aprovado"
+    },
+    {
+      "teste": "tratamento de falha de conexão e recuperação do botão",
+      "resultado": "aprovado"
+    },
+    {
+      "teste": "envio HTML nativo sem JavaScript",
+      "resultado": "aprovado"
+    },
+    {
+      "teste": "nenhuma exceção JavaScript não tratada",
+      "resultado": "aprovado"
+    }
+  ],
+  "excecoesJavaScript": []
+}
