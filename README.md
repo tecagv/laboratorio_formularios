@@ -218,10 +218,3 @@ O teste de interface cria uma porta e um armazenamento próprios, testa e limpa 
 | Páginas 9–10: textarea, select e layout | Apresentação, listas simples/múltiplas e CSS Grid |
 
 Algumas formulações do material foram atualizadas tecnicamente: POST envia no corpo da **requisição** e pode ser inspecionado; `autocomplete="off"` pode ser ignorado; `reset` restaura valores iniciais; `pattern` valida formato, mas não aplica uma máscara; `novalidate="false"` continua ativo pela presença do atributo. Tabelas ficam reservadas a dados tabulares, e o layout usa CSS.
-
-Referência fornecida pelo usuário: **AULA 06 - PROGRAMAÇÃO WEB II.pdf**, 12 páginas. Referências técnicas de apoio: [Formulários na MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form), [FormData](https://developer.mozilla.org/en-US/docs/Web/API/FormData/FormData), [Node.js: objetos globais](https://nodejs.org/api/globals.html).
-
-4. Explique por que a API rejeita um POST inválido mesmo com `novalidate` ativo.
-5. Identifique onde `getAll` preserva as escolhas e onde a senha deixa de ser armazenada.
-
-No Codex, a pasta inteira pode ser usada como projeto de estudo: os arquivos estão separados por responsabilidade e os testes permitem conferir alterações de comportamento.
